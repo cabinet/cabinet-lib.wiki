@@ -2,7 +2,7 @@
 This contract should respect the [json-rpc 2.0 Specifications](http://www.jsonrpc.org/specification). HTTP POST is the preferred method for sending JSON-RPC.
 
 Thus, all requests should respect the next form:
-* **_URL:_** `http://{{CABINET_SERVER}}/api/`
+* **_URL:_** `http://{{CABINET_SERVER}}/api/<version>`
 * **_HTTP Method:_** `post`
 * **_Headers:_** 
 ```
