@@ -4,12 +4,41 @@ This contract should respect the [json-rpc 2.0 Specifications](http://www.jsonrp
 Thus, all requests should respect the next form:
 * **_URL:_** `http://{{CABINET_SERVER}}/api/`
 * **_HTTP Method:_** `post`
-* **_Headers:_** `content-type: application/json`
+* **_Headers:_** 
+```
+    content-type : application/json
+    token : <auth-token>
+```
+
+Note: The token must be in the header for all requests except for `App.login`
 
 Below, is the list of RPC services and the payload format that should be respected:
 
 ### Auth
-This section will be defined in the future.
+
+```
+Payload = {
+    "jsonrpc": "2.0",
+    "id": <request-number>,
+    "method": "App.login",
+    "params": {
+    	"username" : <user>,
+    	"password" : <pass>,
+    	"vault_path" : <vault_location>
+    }
+}
+```
+
+_**Response**_:
+```
+{
+  "id": <request-number>,
+  "jsonrpc": "2.0",
+  "result": <token>
+}
+```
+
+The `<token>` should be used for authenticate future requests.
 
 ### List user item names
 
@@ -17,7 +46,7 @@ This section will be defined in the future.
 Payload =  {
   'jsonrpc': '2.0',
   'id'     : <request-number>,
-  'method' : 'get_all',
+  'method' : 'App.get_all',
   'params' : Null
 }
 ```
@@ -28,7 +57,7 @@ Payload =  {
 Payload =  {
   'jsonrpc': '2.0',
   'id'     : <request-number>,
-  'method' : 'get_item_by_name',
+  'method' : 'App.get_item_by_name',
   'params' : {
     'name' : '<item_name>'
   }
@@ -41,7 +70,7 @@ Payload =  {
 Payload =  {
   'jsonrpc': '2.0',
   'id'     : <request-number>,
-  'method' : 'add_item',
+  'method' : 'App.add_item',
   'params' : {
     'item' : {
       'name'    : '<item_name>',
