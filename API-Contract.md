@@ -10,35 +10,46 @@ Thus, all requests should respect the next form:
     token : <auth-token>
 ```
 
-Note: The token must be in the header for all requests except for `App.login`
+*NOTE*: The token must be in the header for all requests.
 
-Below, is the list of RPC services and the payload format that should be respected:
+All the responses will have the following format:
 
-### Auth
-
-```
-Payload = {
-    "jsonrpc": "2.0",
-    "id": <request-number>,
-    "method": "App.login",
-    "params": {
-    	"username" : <user>,
-    	"password" : <pass>,
-    	"vault_path" : <vault_location>
-    }
-}
-```
-
-_**Response**_:
 ```
 {
   "id": <request-number>,
   "jsonrpc": "2.0",
-  "result": <token>
+  "result": {
+    success: true|false,
+    error: undefined|{
+      code: <error-code>,
+      message: '<error-description>'
+    },
+    data: undefined|{
+      // The data you requested (If apply).
+    }
+  }
 }
 ```
 
-The `<token>` should be used for authenticate future requests.
+--
+## Description
+
+Here is the list of RPC services and the payload format that should be respected:
+
+### Open Vault
+
+```
+Payload = {
+  "jsonrpc": "2.0",
+  "id": <request-number>,
+  "method": "App.open",
+  "params": {
+    "username" : <user>,
+    "password" : <pass>,
+    "vault_path" : <vault_location>
+  }
+}
+```
 
 ### List user item names
 
